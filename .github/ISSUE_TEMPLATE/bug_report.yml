@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a broken gate, false negative/positive, crash, or doc mismatch.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear summary of the issue and why it matters.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Exact command(s) and tiny fixture (no secrets or private paths).
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, Node version (if JS/TS), dre-skills version.
+      placeholder: Linux / Python 3.12 / Node 22 / v3.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual output
+    validations:
+      required: true

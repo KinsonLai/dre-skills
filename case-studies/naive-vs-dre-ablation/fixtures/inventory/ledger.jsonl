@@ -1,0 +1,6 @@
+{"id": "I-001", "rule": "I1_fifo_tie_break_lot_id", "statement": "Equal-expiry lots tie-break by ascending lot_id.", "disposition": "preserve", "evidence": "E3", "sources": ["code:legacy/__init__.py:57"]}
+{"id": "I-002", "rule": "I2_idempotent_reservation_key", "statement": "Matching request_id returns cached reservation result without re-allocating.", "disposition": "preserve", "evidence": "E3", "sources": ["code:legacy/__init__.py:26"]}
+{"id": "I-003", "rule": "I3_zero_qty_noop", "statement": "qty == 0 is a valid no-op returning empty allocated list and backorder=0.", "disposition": "preserve", "evidence": "E3", "sources": ["code:legacy/__init__.py:32"]}
+{"id": "I-004", "rule": "I4_damaged_skipped_unless_allowed", "statement": "Damaged lots are skipped unless allow_damaged=True.", "disposition": "preserve", "evidence": "E3", "sources": ["code:legacy/__init__.py:52"]}
+{"id": "I-005", "rule": "I5_expiry_today_is_expired", "statement": "Lots with expires_at <= today are expired and skipped.", "disposition": "preserve", "evidence": "E3", "sources": ["code:legacy/__init__.py:49"]}
+{"id": "I-006", "rule": "I6_reject_bool_qty", "statement": "Boolean qty rejected with ValueError('invalid qty').", "disposition": "preserve", "evidence": "E3", "sources": ["code:legacy/__init__.py:17"]}

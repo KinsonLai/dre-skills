@@ -1,0 +1,14 @@
+{
+  "total_cases": 201,
+  "matched_preserve": 110,
+  "approved_change_diffs": {
+    "B4_cancelled_transition_guard": 10,
+    "B5_write_booking_window": 20,
+    "B1_idempotency_retry": 20,
+    "B2_paid_cancel_refund": 20,
+    "B3_overlapping_waiver_coupon": 20,
+    "B6_pagination_uncapped": 1
+  },
+  "approved_change_total": 91,
+  "unexplained_diffs": []
+}

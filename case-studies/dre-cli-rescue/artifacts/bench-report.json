@@ -1,0 +1,30 @@
+{
+  "passed": false,
+  "enabled": true,
+  "metrics": {
+    "p50_ms": {
+      "direction": "lower",
+      "primary": true,
+      "median_old": 169.138,
+      "median_new": 156.06,
+      "ratio_better_below_1": 0.9226785228629876,
+      "ci95_low": 0.8859903494389954,
+      "ci95_high": 0.9801347795230588,
+      "classification": "inconclusive",
+      "samples_old": [
+        171.389,
+        159.223,
+        162.707,
+        169.138,
+        174.583
+      ],
+      "samples_new": [
+        156.168,
+        151.849,
+        156.172,
+        154.569,
+        156.06
+      ]
+    }
+  }
+}

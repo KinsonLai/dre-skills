@@ -1,0 +1,23 @@
+{
+  "name": "dre-skills-marketplace",
+  "owner": {
+    "name": "dre-skills maintainers"
+  },
+  "plugins": [
+    {
+      "name": "dre-skills",
+      "source": "./",
+      "description": "Portable SKILL.md bundle for Destruct and Reconstruct Engineering (dre, dre-harvest, dre-verify) with zero-dependency Python 3.10+ verification CLI.",
+      "version": "3.0.0",
+      "license": "MIT",
+      "keywords": [
+        "agent-skills",
+        "refactoring",
+        "legacy-code",
+        "differential-testing",
+        "verification",
+        "dre"
+      ]
+    }
+  ]
+}

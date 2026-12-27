@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "enabled": true,
+  "drills": [
+    {
+      "id": "X-001",
+      "feature": "Add lua -e inline-exec detection rule to audit-commands",
+      "old": {
+        "files_touched": 1,
+        "modules_touched": 1,
+        "core_files_touched": 1,
+        "public_changes": 0,
+        "loc_changed": 3
+      },
+      "new": {
+        "files_touched": 1,
+        "modules_touched": 1,
+        "core_files_touched": 1,
+        "public_changes": 0,
+        "loc_changed": 2
+      },
+      "burden_old": 8.03,
+      "burden_new": 8.02,
+      "evidence": ".dre/evidence/extension-lua-rule.md",
+      "passed": true
+    }
+  ],
+  "scope_lines": {
+    "before": 2326,
+    "after": 262
+  }
+}

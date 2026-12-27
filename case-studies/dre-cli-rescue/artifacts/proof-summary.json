@@ -1,0 +1,53 @@
+{
+  "before_sha256": "ecb579911c6dcc777c2592d5fb6cf6eaf8dc0df9cc4841c7f5c38d5845d2aa29",
+  "verdict": "standard_pass",
+  "tier": "standard",
+  "bundle_sha256": "5c237fb997cdf7bc4e1d1d9ede11421ffe09af934fbeb8e957e213f351c829f5",
+  "behavior": {
+    "baseline_old": true,
+    "baseline_new": true,
+    "differential": true,
+    "negative_control": {
+      "mutation_detected": true,
+      "baseline_exit_code": 0,
+      "mutated_exit_code": 1,
+      "oracle_command": [
+        "/usr/bin/python3",
+        "/tmp/dre-cli-rescue-a86ozbv1/rescue/oracle.py",
+        "--impl",
+        "after"
+      ],
+      "failing_cases": [
+        "firewall_ast_importlib_alias_blocked"
+      ],
+      "summary": "disabling check_firewall() in temp copy caught by real oracle.py subprocess",
+      "log": ".dre/evidence/negative_control-proof-1798370181971.log",
+      "log_sha256": "1707afc94824d318ce7fa53ac966e60fc1dea399c4a47bcb990008cbf374c7d1"
+    },
+    "firewall_clean": true
+  },
+  "knowledge": {
+    "total": 11,
+    "open": 0
+  },
+  "raw_metrics_before": {
+    "file_count": 1,
+    "max_file_lines": 2326,
+    "max_function_lines": 230,
+    "max_nesting": 12,
+    "max_function_branches": 87,
+    "core_loc": 2109,
+    "core_complexity": 563,
+    "total_non_empty_with_templates": 2115
+  },
+  "raw_metrics_after": {
+    "file_count": 14,
+    "max_file_lines": 701,
+    "max_function_lines": 122,
+    "max_nesting": 6,
+    "max_function_branches": 44,
+    "core_loc": 3326,
+    "core_complexity": 997,
+    "total_non_empty_with_templates": 4194
+  }
+}

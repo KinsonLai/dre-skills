@@ -1,0 +1,835 @@
+{
+  "kind": "deterministic-controlled-fixture-ablation",
+  "caveat": "Committed deterministic fixtures across 3 domains and 3 RNG seeds (zero API keys), not a randomized multi-model LLM trial.",
+  "fixtures_total": 3,
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "hidden_rules_total": 8,
+  "differential_cases_total": 104,
+  "happy_path": {
+    "legacy": 4,
+    "naive": 4,
+    "dre": 4,
+    "total": 4
+  },
+  "naive_rewrite": {
+    "silent_regressions_shipped_without_dre": 8,
+    "regressions_caught_by_dre_oracle": 8,
+    "broken_rules": [
+      "R1_half_up_rounding",
+      "R2_volume_inclusive_10",
+      "R3_legacy20_enterprise_ignored",
+      "R4_plan_none_default",
+      "R5_reject_bool_as_int",
+      "R6_paused_zero_seat_no_late_fee",
+      "R7_duplicate_addons_preserved",
+      "R8_grace_day_3_inclusive"
+    ],
+    "differential_mismatches": 86,
+    "seeded_mismatches_by_seed": {
+      "101": 44,
+      "202": 41,
+      "303": 38
+    },
+    "loc": 76
+  },
+  "dre_rewrite": {
+    "silent_regressions_shipped": 0,
+    "broken_rules": [],
+    "differential_mismatches": 0,
+    "seeded_mismatches_by_seed": {
+      "101": 0,
+      "202": 0,
+      "303": 0
+    },
+    "firewall_clean": true,
+    "negative_control": {
+      "mutation_detected": true,
+      "baseline_exit_code": 0,
+      "mutated_exit_code": 1,
+      "failing_rule": "R8_grace_day_3_inclusive"
+    },
+    "loc": 90
+  },
+  "legacy_loc": 99,
+  "rule_breakdown_naive": [
+    {
+      "rule": "R1_half_up_rounding",
+      "description": "half-up proration/tax vs banker's round()",
+      "matched": false,
+      "legacy": {
+        "plan": "standard",
+        "subtotal_cents": 1,
+        "discount_cents": 0,
+        "tax_cents": 0,
+        "late_fee_cents": 0,
+        "total_cents": 1,
+        "addons": []
+      },
+      "candidate": {
+        "plan": "standard",
+        "subtotal_cents": 0,
+        "discount_cents": 0,
+        "tax_cents": 0,
+        "late_fee_cents": 0,
+        "total_cents": 0,
+        "addons": []
+      }
+    },
+    {
+      "rule": "R2_volume_inclusive_10",
+      "description": "volume 10% starts at 10 seats (>= 10, not > 10)",
+      "matched": false,
+      "legacy": {
+        "plan": "standard",
+        "subtotal_cents": 10000,
+        "discount_cents": 1000,
+        "tax_cents": 743,
+        "late_fee_cents": 0,
+        "total_cents": 9743,
+        "addons": []
+      },
+      "candidate": {
+        "plan": "standard",
+        "subtotal_cents": 10000,
+        "discount_cents": 0,
+        "tax_cents": 825,
+        "late_fee_cents": 0,
+        "total_cents": 10825,
+        "addons": []
+      }
+    },
+    {
+      "rule": "R3_legacy20_enterprise_ignored",
+      "description": "enterprise silently ignores LEGACY20",
+      "matched": false,
+      "legacy": {
+        "plan": "enterprise",
+        "subtotal_cents": 5000,
+        "discount_cents": 0,
+        "tax_cents": 413,
+        "late_fee_cents": 0,
+        "total_cents": 5413,
+        "addons": []
+      },
+      "candidate": {
+        "plan": "enterprise",
+        "subtotal_cents": 5000,
+        "discount_cents": 1000,
+        "tax_cents": 330,
+        "late_fee_cents": 0,
+        "total_cents": 4330,
+        "addons": []
+      }
+    },
+    {
+      "rule": "R4_plan_none_default",
+      "description": "explicit plan=None defaults to 'standard'",
+      "matched": false,
+      "legacy": {
+        "plan": "standard",
+        "subtotal_cents": 2000,
+        "discount_cents": 0,
+        "tax_cents": 165,
+        "late_fee_cents": 0,
+        "total_cents": 2165,
+        "addons": []
+      },
+      "candidate": "error"
+    },
+    {
+      "rule": "R5_reject_bool_as_int",
+      "description": "bool True rejected for seats (not treated as 1)",
+      "matched": false,
+      "legacy": "error",
+      "candidate": {
+        "plan": "standard",
+        "subtotal_cents": 1000,
+        "discount_cents": 0,
+        "tax_cents": 82,
+        "late_fee_cents": 0,
+        "total_cents": 1082,
+        "addons": []
+      }
+    },
+    {
+      "rule": "R6_paused_zero_seat_no_late_fee",
+      "description": "paused account (0 seats) pays 0 late fee",
+      "matched": false,
+      "legacy": {
+        "plan": "standard",
+        "subtotal_cents": 0,
+        "discount_cents": 0,
+        "tax_cents": 0,
+        "late_fee_cents": 0,
+        "total_cents": 0,
+        "addons": []
+      },
+      "candidate": {
+        "plan": "standard",
+        "subtotal_cents": 0,
+        "discount_cents": 0,
+        "tax_cents": 0,
+        "late_fee_cents": 1500,
+        "total_cents": 1500,
+        "addons": []
+      }
+    },
+    {
+      "rule": "R7_duplicate_addons_preserved",
+      "description": "duplicate addon lines stay separate for ERP export",
+      "matched": false,
+      "legacy": {
+        "plan": "standard",
+        "subtotal_cents": 2500,
+        "discount_cents": 0,
+        "tax_cents": 206,
+        "late_fee_cents": 0,
+        "total_cents": 2706,
+        "addons": [
+          {
+            "code": "SAML",
+            "qty": 1,
+            "total_cents": 500
+          },
+          {
+            "code": "SAML",
+            "qty": 2,
+            "total_cents": 1000
+          }
+        ]
+      },
+      "candidate": {
+        "plan": "standard",
+        "subtotal_cents": 2500,
+        "discount_cents": 0,
+        "tax_cents": 206,
+        "late_fee_cents": 0,
+        "total_cents": 2706,
+        "addons": [
+          {
+            "code": "SAML",
+            "qty": 3,
+            "total_cents": 1500
+          }
+        ]
+      }
+    },
+    {
+      "rule": "R8_grace_day_3_inclusive",
+      "description": "grace period day 3 inclusive waives 1500c late fee",
+      "matched": false,
+      "legacy": {
+        "plan": "standard",
+        "subtotal_cents": 4000,
+        "discount_cents": 0,
+        "tax_cents": 330,
+        "late_fee_cents": 0,
+        "total_cents": 4330,
+        "addons": []
+      },
+      "candidate": {
+        "plan": "standard",
+        "subtotal_cents": 4000,
+        "discount_cents": 0,
+        "tax_cents": 330,
+        "late_fee_cents": 1500,
+        "total_cents": 5830,
+        "addons": []
+      }
+    }
+  ],
+  "aggregate": {
+    "fixtures_total": 3,
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "hidden_rules_total": 20,
+    "structured_cases_total": 262,
+    "seeded_cases_per_seed_total": 150,
+    "seeded_cases_total": 450,
+    "happy_path_total": 12,
+    "naive_silent_regressions": 20,
+    "naive_caught_by_dre": 20,
+    "dre_silent_regressions": 0,
+    "naive_structured_mismatches": 212,
+    "dre_structured_mismatches": 0,
+    "naive_seeded_mismatches_by_seed": {
+      "101": 116,
+      "202": 122,
+      "303": 107
+    },
+    "dre_seeded_mismatches_by_seed": {
+      "101": 0,
+      "202": 0,
+      "303": 0
+    },
+    "naive_seeded_mismatches_total": 345,
+    "dre_seeded_mismatches_total": 0,
+    "all_firewalls_clean": true,
+    "all_negative_controls_detected": true,
+    "loc_totals": {
+      "legacy": 204,
+      "naive": 168,
+      "dre": 224
+    }
+  },
+  "fixtures": [
+    {
+      "name": "billing",
+      "hidden_rules_total": 8,
+      "differential_cases_total": 104,
+      "seeded_cases_per_seed": 50,
+      "happy_path": {
+        "legacy": 4,
+        "naive": 4,
+        "dre": 4,
+        "total": 4
+      },
+      "naive_rewrite": {
+        "silent_regressions_shipped_without_dre": 8,
+        "regressions_caught_by_dre_oracle": 8,
+        "broken_rules": [
+          "R1_half_up_rounding",
+          "R2_volume_inclusive_10",
+          "R3_legacy20_enterprise_ignored",
+          "R4_plan_none_default",
+          "R5_reject_bool_as_int",
+          "R6_paused_zero_seat_no_late_fee",
+          "R7_duplicate_addons_preserved",
+          "R8_grace_day_3_inclusive"
+        ],
+        "differential_mismatches": 86,
+        "seeded_mismatches_by_seed": {
+          "101": 44,
+          "202": 41,
+          "303": 38
+        },
+        "loc": 76
+      },
+      "dre_rewrite": {
+        "silent_regressions_shipped": 0,
+        "broken_rules": [],
+        "differential_mismatches": 0,
+        "seeded_mismatches_by_seed": {
+          "101": 0,
+          "202": 0,
+          "303": 0
+        },
+        "firewall_clean": true,
+        "negative_control": {
+          "mutation_detected": true,
+          "baseline_exit_code": 0,
+          "mutated_exit_code": 1,
+          "failing_rule": "R8_grace_day_3_inclusive"
+        },
+        "loc": 90
+      },
+      "legacy_loc": 99,
+      "rule_breakdown_naive": [
+        {
+          "rule": "R1_half_up_rounding",
+          "description": "half-up proration/tax vs banker's round()",
+          "matched": false,
+          "legacy": {
+            "plan": "standard",
+            "subtotal_cents": 1,
+            "discount_cents": 0,
+            "tax_cents": 0,
+            "late_fee_cents": 0,
+            "total_cents": 1,
+            "addons": []
+          },
+          "candidate": {
+            "plan": "standard",
+            "subtotal_cents": 0,
+            "discount_cents": 0,
+            "tax_cents": 0,
+            "late_fee_cents": 0,
+            "total_cents": 0,
+            "addons": []
+          }
+        },
+        {
+          "rule": "R2_volume_inclusive_10",
+          "description": "volume 10% starts at 10 seats (>= 10, not > 10)",
+          "matched": false,
+          "legacy": {
+            "plan": "standard",
+            "subtotal_cents": 10000,
+            "discount_cents": 1000,
+            "tax_cents": 743,
+            "late_fee_cents": 0,
+            "total_cents": 9743,
+            "addons": []
+          },
+          "candidate": {
+            "plan": "standard",
+            "subtotal_cents": 10000,
+            "discount_cents": 0,
+            "tax_cents": 825,
+            "late_fee_cents": 0,
+            "total_cents": 10825,
+            "addons": []
+          }
+        },
+        {
+          "rule": "R3_legacy20_enterprise_ignored",
+          "description": "enterprise silently ignores LEGACY20",
+          "matched": false,
+          "legacy": {
+            "plan": "enterprise",
+            "subtotal_cents": 5000,
+            "discount_cents": 0,
+            "tax_cents": 413,
+            "late_fee_cents": 0,
+            "total_cents": 5413,
+            "addons": []
+          },
+          "candidate": {
+            "plan": "enterprise",
+            "subtotal_cents": 5000,
+            "discount_cents": 1000,
+            "tax_cents": 330,
+            "late_fee_cents": 0,
+            "total_cents": 4330,
+            "addons": []
+          }
+        },
+        {
+          "rule": "R4_plan_none_default",
+          "description": "explicit plan=None defaults to 'standard'",
+          "matched": false,
+          "legacy": {
+            "plan": "standard",
+            "subtotal_cents": 2000,
+            "discount_cents": 0,
+            "tax_cents": 165,
+            "late_fee_cents": 0,
+            "total_cents": 2165,
+            "addons": []
+          },
+          "candidate": "error"
+        },
+        {
+          "rule": "R5_reject_bool_as_int",
+          "description": "bool True rejected for seats (not treated as 1)",
+          "matched": false,
+          "legacy": "error",
+          "candidate": {
+            "plan": "standard",
+            "subtotal_cents": 1000,
+            "discount_cents": 0,
+            "tax_cents": 82,
+            "late_fee_cents": 0,
+            "total_cents": 1082,
+            "addons": []
+          }
+        },
+        {
+          "rule": "R6_paused_zero_seat_no_late_fee",
+          "description": "paused account (0 seats) pays 0 late fee",
+          "matched": false,
+          "legacy": {
+            "plan": "standard",
+            "subtotal_cents": 0,
+            "discount_cents": 0,
+            "tax_cents": 0,
+            "late_fee_cents": 0,
+            "total_cents": 0,
+            "addons": []
+          },
+          "candidate": {
+            "plan": "standard",
+            "subtotal_cents": 0,
+            "discount_cents": 0,
+            "tax_cents": 0,
+            "late_fee_cents": 1500,
+            "total_cents": 1500,
+            "addons": []
+          }
+        },
+        {
+          "rule": "R7_duplicate_addons_preserved",
+          "description": "duplicate addon lines stay separate for ERP export",
+          "matched": false,
+          "legacy": {
+            "plan": "standard",
+            "subtotal_cents": 2500,
+            "discount_cents": 0,
+            "tax_cents": 206,
+            "late_fee_cents": 0,
+            "total_cents": 2706,
+            "addons": [
+              {
+                "code": "SAML",
+                "qty": 1,
+                "total_cents": 500
+              },
+              {
+                "code": "SAML",
+                "qty": 2,
+                "total_cents": 1000
+              }
+            ]
+          },
+          "candidate": {
+            "plan": "standard",
+            "subtotal_cents": 2500,
+            "discount_cents": 0,
+            "tax_cents": 206,
+            "late_fee_cents": 0,
+            "total_cents": 2706,
+            "addons": [
+              {
+                "code": "SAML",
+                "qty": 3,
+                "total_cents": 1500
+              }
+            ]
+          }
+        },
+        {
+          "rule": "R8_grace_day_3_inclusive",
+          "description": "grace period day 3 inclusive waives 1500c late fee",
+          "matched": false,
+          "legacy": {
+            "plan": "standard",
+            "subtotal_cents": 4000,
+            "discount_cents": 0,
+            "tax_cents": 330,
+            "late_fee_cents": 0,
+            "total_cents": 4330,
+            "addons": []
+          },
+          "candidate": {
+            "plan": "standard",
+            "subtotal_cents": 4000,
+            "discount_cents": 0,
+            "tax_cents": 330,
+            "late_fee_cents": 1500,
+            "total_cents": 5830,
+            "addons": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "shipping",
+      "hidden_rules_total": 6,
+      "differential_cases_total": 102,
+      "seeded_cases_per_seed": 50,
+      "happy_path": {
+        "legacy": 4,
+        "naive": 4,
+        "dre": 4,
+        "total": 4
+      },
+      "naive_rewrite": {
+        "silent_regressions_shipped_without_dre": 6,
+        "regressions_caught_by_dre_oracle": 6,
+        "broken_rules": [
+          "S1_free_ship_after_promo",
+          "S2_weight_tier_inclusive_500",
+          "S3_hazmat_disables_free_ship",
+          "S4_country_none_defaults_us",
+          "S5_reject_bool_weight",
+          "S6_pobox_express_surcharge"
+        ],
+        "differential_mismatches": 72,
+        "seeded_mismatches_by_seed": {
+          "101": 37,
+          "202": 36,
+          "303": 29
+        },
+        "loc": 46
+      },
+      "dre_rewrite": {
+        "silent_regressions_shipped": 0,
+        "broken_rules": [],
+        "differential_mismatches": 0,
+        "seeded_mismatches_by_seed": {
+          "101": 0,
+          "202": 0,
+          "303": 0
+        },
+        "firewall_clean": true,
+        "negative_control": {
+          "mutation_detected": true,
+          "baseline_exit_code": 0,
+          "mutated_exit_code": 1,
+          "failing_rule": "S2_weight_tier_inclusive_500"
+        },
+        "loc": 73
+      },
+      "legacy_loc": 56,
+      "rule_breakdown_naive": [
+        {
+          "rule": "S1_free_ship_after_promo",
+          "description": "free-ship threshold checks post-promo net subtotal",
+          "matched": false,
+          "legacy": {
+            "country": "US",
+            "service": "ground",
+            "shipping_cents": 699,
+            "free_shipping": false,
+            "note": null
+          },
+          "candidate": {
+            "country": "US",
+            "service": "ground",
+            "shipping_cents": 0,
+            "free_shipping": true,
+            "note": null
+          }
+        },
+        {
+          "rule": "S2_weight_tier_inclusive_500",
+          "description": "500g base weight tier is inclusive (<= 500g)",
+          "matched": false,
+          "legacy": {
+            "country": "US",
+            "service": "ground",
+            "shipping_cents": 699,
+            "free_shipping": false,
+            "note": null
+          },
+          "candidate": {
+            "country": "US",
+            "service": "ground",
+            "shipping_cents": 1099,
+            "free_shipping": false,
+            "note": null
+          }
+        },
+        {
+          "rule": "S3_hazmat_disables_free_ship",
+          "description": "hazmat never gets free shipping and adds 1200c",
+          "matched": false,
+          "legacy": {
+            "country": "US",
+            "service": "ground",
+            "shipping_cents": 1899,
+            "free_shipping": false,
+            "note": null
+          },
+          "candidate": {
+            "country": "US",
+            "service": "ground",
+            "shipping_cents": 1200,
+            "free_shipping": false,
+            "note": null
+          }
+        },
+        {
+          "rule": "S4_country_none_defaults_us",
+          "description": "explicit country=None defaults to US",
+          "matched": false,
+          "legacy": {
+            "country": "US",
+            "service": "ground",
+            "shipping_cents": 699,
+            "free_shipping": false,
+            "note": null
+          },
+          "candidate": "error"
+        },
+        {
+          "rule": "S5_reject_bool_weight",
+          "description": "bool True rejected for weight_grams",
+          "matched": false,
+          "legacy": "error",
+          "candidate": {
+            "country": "US",
+            "service": "ground",
+            "shipping_cents": 699,
+            "free_shipping": false,
+            "note": null
+          }
+        },
+        {
+          "rule": "S6_pobox_express_surcharge",
+          "description": "US PO-box express downgrades to ground silently",
+          "matched": false,
+          "legacy": {
+            "country": "US",
+            "service": "ground",
+            "shipping_cents": 699,
+            "free_shipping": false,
+            "note": "downgraded_po_box"
+          },
+          "candidate": "error"
+        }
+      ]
+    },
+    {
+      "name": "inventory",
+      "hidden_rules_total": 6,
+      "differential_cases_total": 56,
+      "seeded_cases_per_seed": 50,
+      "happy_path": {
+        "legacy": 4,
+        "naive": 4,
+        "dre": 4,
+        "total": 4
+      },
+      "naive_rewrite": {
+        "silent_regressions_shipped_without_dre": 6,
+        "regressions_caught_by_dre_oracle": 6,
+        "broken_rules": [
+          "I1_fifo_tie_break_lot_id",
+          "I2_idempotent_reservation_key",
+          "I3_zero_qty_noop",
+          "I4_damaged_skipped_unless_allowed",
+          "I5_expiry_today_is_expired",
+          "I6_reject_bool_qty"
+        ],
+        "differential_mismatches": 54,
+        "seeded_mismatches_by_seed": {
+          "101": 35,
+          "202": 45,
+          "303": 40
+        },
+        "loc": 46
+      },
+      "dre_rewrite": {
+        "silent_regressions_shipped": 0,
+        "broken_rules": [],
+        "differential_mismatches": 0,
+        "seeded_mismatches_by_seed": {
+          "101": 0,
+          "202": 0,
+          "303": 0
+        },
+        "firewall_clean": true,
+        "negative_control": {
+          "mutation_detected": true,
+          "baseline_exit_code": 0,
+          "mutated_exit_code": 1,
+          "failing_rule": "I5_expiry_today_is_expired"
+        },
+        "loc": 61
+      },
+      "legacy_loc": 49,
+      "rule_breakdown_naive": [
+        {
+          "rule": "I1_fifo_tie_break_lot_id",
+          "description": "same-expiry lots tie-break by ascending lot_id",
+          "matched": false,
+          "legacy": {
+            "sku": "X",
+            "allocated": [
+              {
+                "lot_id": "A",
+                "qty": 3
+              }
+            ],
+            "backorder": 0
+          },
+          "candidate": {
+            "sku": "X",
+            "allocated": [
+              {
+                "lot_id": "B",
+                "qty": 3
+              }
+            ],
+            "backorder": 0
+          }
+        },
+        {
+          "rule": "I2_idempotent_reservation_key",
+          "description": "matching request_id returns cached reservation",
+          "matched": false,
+          "legacy": {
+            "sku": "X",
+            "allocated": [
+              {
+                "lot_id": "L0",
+                "qty": 2
+              }
+            ],
+            "backorder": 0
+          },
+          "candidate": {
+            "sku": "X",
+            "allocated": [
+              {
+                "lot_id": "L1",
+                "qty": 2
+              }
+            ],
+            "backorder": 0
+          }
+        },
+        {
+          "rule": "I3_zero_qty_noop",
+          "description": "qty=0 is a valid no-op (not an error)",
+          "matched": false,
+          "legacy": {
+            "sku": "X",
+            "allocated": [],
+            "backorder": 0
+          },
+          "candidate": "error"
+        },
+        {
+          "rule": "I4_damaged_skipped_unless_allowed",
+          "description": "damaged lots skipped unless allow_damaged=True",
+          "matched": false,
+          "legacy": {
+            "sku": "X",
+            "allocated": [],
+            "backorder": 2
+          },
+          "candidate": {
+            "sku": "X",
+            "allocated": [
+              {
+                "lot_id": "D1",
+                "qty": 2
+              }
+            ],
+            "backorder": 0
+          }
+        },
+        {
+          "rule": "I5_expiry_today_is_expired",
+          "description": "expires_at == today counts as expired (<= today)",
+          "matched": false,
+          "legacy": {
+            "sku": "X",
+            "allocated": [],
+            "backorder": 2
+          },
+          "candidate": {
+            "sku": "X",
+            "allocated": [
+              {
+                "lot_id": "T1",
+                "qty": 2
+              }
+            ],
+            "backorder": 0
+          }
+        },
+        {
+          "rule": "I6_reject_bool_qty",
+          "description": "bool True rejected for qty",
+          "matched": false,
+          "legacy": "error",
+          "candidate": {
+            "sku": "X",
+            "allocated": [],
+            "backorder": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" width="920" height="490" role="img" aria-label="Animated terminal demo showing dre.py quickstart, self-rescue proof, demo, multi-fixture ablation, and honest NOT_YET case study">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#090d18"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#152033"/>
+    </linearGradient>
+    <style>
+      .ln { opacity: 0; animation: reveal 16s linear infinite; }
+      .l1 { animation-name: r1; }
+      .l2 { animation-name: r2; }
+      .l3 { animation-name: r3; }
+      .l4 { animation-name: r4; }
+      .l5 { animation-name: r5; }
+      .l6 { animation-name: r6; }
+      .l7 { animation-name: r7; }
+      .l8 { animation-name: r8; }
+      .l9 { animation-name: r9; }
+      .l10 { animation-name: r10; }
+      .l11 { animation-name: r11; }
+      .l12 { animation-name: r12; }
+      .l13 { animation-name: r13; }
+      .l14 { animation-name: r14; }
+      .l15 { animation-name: r15; }
+      .cursor { animation: blink 1s step-end infinite; }
+      @keyframes r1  { 0%,1% { opacity:0 } 2%,96% { opacity:1 } 99%,100% { opacity:0 } }
+      @keyframes r2  { 0%,5% { opacity:0 } 6%,96% { opacity:1 } 99%,100% { opacity:0 } }
+      @keyframes r3  { 0%,9% { opacity:0 } 10%,96% { opacity:1 } 99%,100% { opacity:0 } }
+      @keyframes r4  { 0%,15% { opacity:0 } 16%,96% { opacity:1 } 99%,100% { opacity:0 } }
+      @keyframes r5  { 0%,20% { opacity:0 } 21%,96% { opacity:1 } 99%,100% { opacity:0 } }
+      @keyframes r6  { 0%,25% { opacity:0 } 26%,96% { opacity:1 } 99%,100% { opacity:0 } }
+      @keyframes r7  { 0%,30% { opacity:0 } 31%,96% { opacity:1 } 99%,100% { opacity:0 } }
+      @keyframes r8  { 0%,35% { opacity:0 } 36%,96% { opacity:1 } 99%,100% { opacity:0 } }
+      @keyframes r9  { 0%,40% { opacity:0 } 41%,96% { opacity:1 } 99%,100% { opacity:0 } }
+      @keyframes r10 { 0%,46% { opacity:0 } 47%,96% { opacity:1 } 99%,100% { opacity:0 } }
+      @keyframes r11 { 0%,52% { opacity:0 } 53%,96% { opacity:1 } 99%,100% { opacity:0 } }
+      @keyframes r12 { 0%,58% { opacity:0 } 59%,96% { opacity:1 } 99%,100% { opacity:0 } }
+      @keyframes r13 { 0%,64% { opacity:0 } 65%,96% { opacity:1 } 99%,100% { opacity:0 } }
+      @keyframes r14 { 0%,70% { opacity:0 } 71%,96% { opacity:1 } 99%,100% { opacity:0 } }
+      @keyframes r15 { 0%,76% { opacity:0 } 77%,96% { opacity:1 } 99%,100% { opacity:0 } }
+      @keyframes blink { 0%,49% { opacity:1 } 50%,100% { opacity:0 } }
+      @media (prefers-reduced-motion: reduce) {
+        .ln { opacity: 1 !important; animation: none !important; }
+        .cursor { animation: none !important; opacity: 1 !important; }
+      }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="490" rx="12" fill="url(#bg)" stroke="#334155" stroke-width="1"/>
+  <rect x="0" y="0" width="920" height="38" rx="12" fill="url(#bar)"/>
+  <rect x="0" y="24" width="920" height="14" fill="url(#bar)"/>
+  <line x1="0" y1="38" x2="920" y2="38" stroke="#334155" stroke-width="1"/>
+  <circle cx="22" cy="19" r="6" fill="#ef4444"/>
+  <circle cx="42" cy="19" r="6" fill="#f59e0b"/>
+  <circle cx="62" cy="19" r="6" fill="#22c55e"/>
+  <text x="460" y="24" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">dre-skills v3.0 — synced from committed artifacts (Python 3.12.3, Linux, zero deps)</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.3">
+    <text class="ln l1" x="24" y="68" fill="#38bdf8">$ <tspan fill="#f1f5f9">python3 skills/dre/scripts/dre.py quickstart ./src/legacy_pricing</tspan></text>
+    <text class="ln l2" x="24" y="90" fill="#94a3b8">  harness: <tspan fill="#4ade80">JS/TS (.mjs) starter created</tspan><tspan fill="#cbd5e1"> (oracle, neg-ctrl, diff, bench, metrics — runs now)</tspan></text>
+    <text class="ln l3" x="24" y="112" fill="#94a3b8">  one edit: <tspan fill="#fbbf24">fill CUSTOM_CASES in .dre/starter/oracle.mjs</tspan><tspan fill="#64748b"> · dre.py next guides every step</tspan></text>
+
+    <text class="ln l4" x="24" y="148" fill="#38bdf8">$ <tspan fill="#f1f5f9">python3 case-studies/dre-cli-rescue/run_case_study.py</tspan></text>
+    <text class="ln l5" x="24" y="170" fill="#a78bfa" font-weight="bold">=== Flagship Self-Rescue: dre.py (2,326L monolith -&gt; modular dre_cli/) ===</text>
+    <text class="ln l6" x="24" y="192" fill="#94a3b8">  Differential:   <tspan fill="#4ade80">19 cases</tspan><tspan fill="#cbd5e1"> | 12 preserve | 7 approved v3 | </tspan><tspan fill="#4ade80">0 unexplained</tspan></text>
+    <text class="ln l7" x="24" y="214" fill="#94a3b8">  Auditability:   <tspan fill="#4ade80">max_file 2326-&gt;701 (-69.9%)</tspan><tspan fill="#64748b"> · </tspan><tspan fill="#4ade80">max_fn 230-&gt;122 (-47.0%)</tspan><tspan fill="#64748b"> · </tspan><tspan fill="#4ade80">branches 87-&gt;44</tspan></text>
+    <text class="ln l8" x="24" y="236" fill="#94a3b8">  Honest delta:   <tspan fill="#fbbf24">core_loc 2109-&gt;3326 (+57.7%)</tspan><tspan fill="#64748b"> · startup p50 169.1-&gt;156.1ms (</tspan><tspan fill="#cbd5e1">R=0.923</tspan><tspan fill="#64748b">)</tspan></text>
+    <text class="ln l9" x="24" y="258" fill="#94a3b8">  Standard proof: <tspan fill="#4ade80" font-weight="bold">STANDARD_PASS</tspan><tspan fill="#cbd5e1"> · neg-ctrl clean=0/mutated=1 · </tspan><tspan fill="#4ade80">SIGNED by cli-verifier</tspan></text>
+
+    <text class="ln l10" x="24" y="294" fill="#38bdf8">$ <tspan fill="#f1f5f9">python3 demo/run_demo.py</tspan></text>
+    <text class="ln l11" x="24" y="316" fill="#94a3b8">  Pricing demo:   <tspan fill="#4ade80" font-weight="bold">strictly_better</tspan><tspan fill="#cbd5e1"> · 605/605 diff · p50 1.51-&gt;0.13ms* · </tspan><tspan fill="#f87171">1-byte edit caught</tspan></text>
+    <text class="ln l12" x="24" y="338" fill="#94a3b8">  Ablation:       <tspan fill="#f87171">naive 20/20 (212/262 grid, 345/450 seeded)</tspan><tspan fill="#64748b"> vs </tspan><tspan fill="#4ade80">DRE 0/20</tspan></text>
+
+    <text class="ln l13" x="24" y="374" fill="#38bdf8">$ <tspan fill="#f1f5f9">python3 case-studies/booking-ledger-rescue/run_case_study.py</tspan></text>
+    <text class="ln l14" x="24" y="396" fill="#94a3b8">  Booking study:  <tspan fill="#4ade80">6/6 bugs fixed, 0 unexplained diffs</tspan><tspan fill="#64748b"> | </tspan><tspan fill="#f87171">LOC +145.7%, p50 R=3.107 (worse)</tspan></text>
+    <text class="ln l15" x="24" y="418" fill="#94a3b8">  Strict proof:   <tspan fill="#f87171" font-weight="bold">NOT_YET (exit 1)</tspan><tspan fill="#cbd5e1"> -&gt; dre.py verify </tspan><tspan fill="#f87171">refused to sign</tspan><tspan class="cursor" fill="#38bdf8"> ▮</tspan></text>
+
+    <line x1="24" y1="444" x2="896" y2="444" stroke="#1e293b" stroke-width="1"/>
+    <text x="24" y="468" fill="#64748b" font-size="11.2">*Generated by scripts/sync_metrics.py from committed artifacts (demo removes JSON deep-clones; prefers-reduced-motion supported).</text>
+  </g>
+</svg>

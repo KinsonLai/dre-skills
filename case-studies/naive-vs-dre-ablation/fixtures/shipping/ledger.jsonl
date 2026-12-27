@@ -1,0 +1,6 @@
+{"id": "S-001", "rule": "S1_free_ship_after_promo", "statement": "Free-shipping threshold (>= 7500c) uses max(0, subtotal - discount).", "disposition": "preserve", "evidence": "E3", "sources": ["code:legacy/__init__.py:57"]}
+{"id": "S-002", "rule": "S2_weight_tier_inclusive_500", "statement": "500g base weight tier is inclusive (<= 500 adds 0 overweight steps).", "disposition": "preserve", "evidence": "E3", "sources": ["code:legacy/__init__.py:52"]}
+{"id": "S-003", "rule": "S3_hazmat_disables_free_ship", "statement": "Hazmat shipments never qualify for free shipping and always add 1200c.", "disposition": "preserve", "evidence": "E3", "sources": ["code:legacy/__init__.py:58"]}
+{"id": "S-004", "rule": "S4_country_none_defaults_us", "statement": "Omitted or explicit country=None defaults to US.", "disposition": "preserve", "evidence": "E3", "sources": ["code:legacy/__init__.py:20"]}
+{"id": "S-005", "rule": "S5_reject_bool_weight", "statement": "Boolean weight_grams/subtotal_cents/discount_cents rejected with ValueError.", "disposition": "preserve", "evidence": "E3", "sources": ["code:legacy/__init__.py:32"]}
+{"id": "S-006", "rule": "S6_pobox_express_surcharge", "statement": "US PO-box express silently downgrades to ground with note=downgraded_po_box.", "disposition": "preserve", "evidence": "E3", "sources": ["code:legacy/__init__.py:47"]}

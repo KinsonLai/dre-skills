@@ -1,0 +1,39 @@
+{
+  "verdict": "not_yet",
+  "blockers": [
+    "speed benchmark did not pass",
+    "cleanliness structure check did not pass"
+  ],
+  "behavior": {
+    "baseline_old": true,
+    "baseline_new": true,
+    "differential": true,
+    "negative_control": {
+      "mutation_detected": true,
+      "baseline_exit_code": 0,
+      "mutated_exit_code": 1,
+      "oracle_command": [
+        "/usr/bin/python3",
+        "oracle.py",
+        "--impl",
+        "new"
+      ],
+      "failing_cases": [
+        "pending_cancel_refund"
+      ],
+      "summary": "disabled credit refund on cancel in temp copy of core/store.py; oracle.py exited 1",
+      "log": ".dre/evidence/negative_control-20261227T090013Z.log",
+      "log_sha256": "f0f0151b8bf9bb6ad40b3d0da8105129297421acf7c92aa5d008138a673863c9"
+    },
+    "firewall_clean": true
+  },
+  "knowledge": {
+    "total": 9,
+    "open": 0
+  },
+  "scan_summary": {
+    "files_scanned": 6,
+    "non_empty_lines": 137,
+    "marker_count": 9
+  }
+}

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dre-skills — Destruct and Reconstruct Engineering for Coding Agents</title>
+  <meta name="description" content="Portable zero-dependency SKILL.md bundle for rescuing messy Python and JS/TS codebases with runnable starter harnesses, semantic negative controls, import firewalls, differential parity, and honest NOT_YET verdicts.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Destruct &amp; Reconstruct Engineering · v3.0</div>
+      <h1>Don't merge the AI's rewrite of your legacy billing code until it proves it kept the weird rules.</h1>
+      <p class="lead">
+        Portable <code>SKILL.md</code> skills for Claude Code, OpenAI Codex, and generic coding agents — the <strong>merge gate for agent rewrites of load-bearing legacy code</strong> — harvest hidden rules, lock a failable oracle, refuse to sign <code>NOT_YET</code> — with an <strong>anti-gaming verification harness</strong> with a <strong>runnable Python &amp; JS/TS starter suite</strong>,
+        <strong>3-domain × 3-seed ablation (20/20 regressions caught)</strong>, and a <strong>signed self-rescue of its own 2,326-line CLI</strong>.
+      </p>
+      <div class="badges">
+        <img src="assets/badges/python-stdlib.svg" alt="Python 3.10+ stdlib">
+        <img src="assets/badges/zero-deps.svg" alt="Zero dependencies">
+        <img src="assets/badges/jsts-first-class.svg" alt="JS/TS first-class">
+        <img src="assets/badges/self-rescued.svg" alt="CLI self-rescued">
+        <img src="assets/badges/license-mit.svg" alt="MIT license">
+      </div>
+      <div class="cta-row">
+        <a class="btn primary" href="#quickstart">60-Second Quickstart</a>
+        <a class="btn" href="#novelty">What Is New</a>
+        <a class="btn" href="#ablation">Multi-Fixture Ablation</a>
+        <a class="btn" href="#evidence">Reproducible Evidence</a>
+      </div>
+      <nav class="cta-row" aria-label="Documentation">
+        <a class="btn" href="tutorial.md">Tutorial</a>
+        <a class="btn" href="concepts.md">Concepts</a>
+        <a class="btn" href="skills.md">Skills guide</a>
+        <a class="btn" href="cli.md">CLI reference</a>
+        <a class="btn" href="evidence.md">Evidence</a>
+        <a class="btn" href="faq.md">FAQ</a>
+      </nav>
+      <div class="hero-media">
+        <img src="assets/demo-terminal-animated.svg" alt="Animated terminal output showing quickstart, dre.py self-rescue, multi-fixture ablation, pricing demo, and honest NOT_YET booking case study">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="why">
+      <div class="wrap">
+        <h2>The short version</h2>
+        <p class="sub">The old system is a <strong>witness</strong>, not a blueprint. Patches are <strong>knowledge</strong>, not trash. Every number below is checked against committed artifacts by <code>scripts/sync_metrics.py --check</code>.</p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag violet">PROOF, NOT VIBES</span>
+            <h3>We rescued our own 2,326-line CLI</h3>
+            <p>Ships the verbatim <code>before/dre.py</code> snapshot, ledger, differential proof (<code>12</code> preserved + <code>7</code> approved v3 changes, <code>0</code> unexplained), and <code>max_file 2326→701</code> (-69.9%) alongside honest <code>+57.7%</code> total LOC.</p>
+          </div>
+          <div class="card">
+            <span class="tag green">RUNNABLE STARTER</span>
+            <h3>Runnable harness in one command</h3>
+            <p><code>dre.py quickstart</code> generates an immediately executable Python (multi-file relative-import aware) or JS/TS starter suite, then blocks proof until real <code>CUSTOM_CASES</code> and a semantic domain mutation exist.</p>
+          </div>
+          <div class="card">
+            <span class="tag amber">HONEST VERDICTS</span>
+            <h3>Refuses to sign <code>NOT_YET</code></h3>
+            <p>Our synthetic booking case study fixes 6 real bugs yet exits <code>1</code> because LOC (+145.7%) and latency (R=3.107, CI95 [3.067, 3.179]) regressed. <code>dre.py verify</code> refuses to sign it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="novelty">
+      <div class="wrap">
+        <h2>What is actually new here</h2>
+        <p class="sub">Builds on Strangler Fig (Fowler), Characterization Testing (Feathers), Differential Testing (McKeeman), and the Mikado Method — adding mechanical anti-gaming checks designed specifically for coding agents.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Agent Shortcut</th>
+              <th>Mechanical Gate in <code>dre.py</code></th>
+              <th>Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Free-text note or <code>starter_smoke</code> syntax check</td>
+              <td>Subprocess negative-control gate hash-bound in <code>proof.json</code></td>
+              <td class="bad">REJECTED (exit 1)</td>
+            </tr>
+            <tr>
+              <td>Wrapping old code via <code>importlib</code> / ESM / CJS aliases</td>
+              <td>Python AST + comment-safe JS/TS import firewall (+ Go/Rust/Java <code>re:</code> recipes)</td>
+              <td class="bad">FIREWALL FAIL (exit 1)</td>
+            </tr>
+            <tr>
+              <td><code>python3 -c</code>, <code>node -e</code>, network or file-write one-liners</td>
+              <td><code>audit-commands --strict</code> + <code>shell=False</code> default</td>
+              <td class="bad">HIGH finding (exit 1)</td>
+            </tr>
+            <tr>
+              <td>Prose-only rerun log, <code>echo</code> spoof, or missing/failing exit</td>
+              <td><code>validate_rerun_log</code> distinct per-check <code>exit=0</code> block binding</td>
+              <td class="bad">REJECTED (exit 1)</td>
+            </tr>
+            <tr>
+              <td>Drifted metrics across docs or SVGs</td>
+              <td><code>scripts/sync_metrics.py --check</code> against committed JSON artifacts</td>
+              <td class="bad">METRICS-SYNC FAIL (1)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <div class="wrap">
+        <h2>60-Second Quickstart (Python &amp; JS/TS)</h2>
+        <p class="sub">Zero third-party packages. Works locally right out of a clone.</p>
+        <pre><code>./install.sh                                          # installs dre, dre-harvest, dre-verify
+python3 skills/dre/scripts/dre.py quickstart ./src/legacy_module   # Python or JS/TS
+python3 skills/dre/scripts/dre.py doctor              # environment + workspace check
+python3 skills/dre/scripts/dre.py next                # single highest-priority next command</code></pre>
+        <p class="sub">Run all four bundled evidence suites yourself (no API keys required):</p>
+        <pre><code>python3 case-studies/dre-cli-rescue/run_case_study.py         # flagship self-rescue (STANDARD_PASS, signed)
+python3 case-studies/naive-vs-dre-ablation/run_ablation.py    # 3-domain x 3-seed ablation (20/20 caught)
+python3 demo/run_demo.py                                      # pricing mechanism demo (STRICTLY_BETTER, signed)
+python3 case-studies/booking-ledger-rescue/run_case_study.py  # 6-bug rescue (honest NOT_YET, unsigned)</code></pre>
+      </div>
+    </section>
+
+    <section id="ablation">
+      <div class="wrap">
+        <h2>Multi-Fixture, Multi-Seed Ablation: Naive Clean Rewrite vs DRE</h2>
+        <p class="sub">Deterministic controlled fixture ablation across <strong>3 domains × 3 RNG seeds (<code>101, 202, 303</code>)</strong>, zero API keys — <em>not</em> a randomized multi-model LLM trial (blinded multi-model trials remain on <code>ROADMAP.md</code>).</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Fixture</th>
+              <th>Happy-path (all)</th>
+              <th>Naive regressions</th>
+              <th>Naive grid diffs</th>
+              <th>Naive seeded (101/202/303)</th>
+              <th>DRE regressions</th>
+              <th>LOC (leg/naive/dre)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>billing</code> (8 rules)</td>
+              <td class="ok">4 / 4</td>
+              <td class="bad">8 / 8</td>
+              <td class="bad">86/104</td>
+              <td class="bad">44 / 41 / 38 (150)</td>
+              <td class="ok">0 / 8 (0 diffs)</td>
+              <td><code>99 / 76 / 90</code></td>
+            </tr>
+            <tr>
+              <td><code>shipping</code> (6 rules)</td>
+              <td class="ok">4 / 4</td>
+              <td class="bad">6 / 6</td>
+              <td class="bad">72/102</td>
+              <td class="bad">37 / 36 / 29 (150)</td>
+              <td class="ok">0 / 6 (0 diffs)</td>
+              <td><code>56 / 46 / 73</code></td>
+            </tr>
+            <tr>
+              <td><code>inventory</code> (6 rules)</td>
+              <td class="ok">4 / 4</td>
+              <td class="bad">6 / 6</td>
+              <td class="bad">54/56</td>
+              <td class="bad">35 / 45 / 40 (150)</td>
+              <td class="ok">0 / 6 (0 diffs)</td>
+              <td><code>49 / 46 / 61</code></td>
+            </tr>
+            <tr>
+              <td><strong>Aggregate (3 domains)</strong></td>
+              <td class="ok"><strong>12 / 12</strong></td>
+              <td class="bad"><strong>20/20</strong></td>
+              <td class="bad"><strong>212/262</strong></td>
+              <td class="bad"><strong>345/450</strong></td>
+              <td class="ok"><strong>0 / 20</strong></td>
+              <td><code>204 / 168 / 224</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="evidence">
+      <div class="wrap">
+        <h2>Four suites you can rerun</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Suite (repo path)</th>
+              <th>Differential</th>
+              <th>Key Measured Numbers</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>case-studies/dre-cli-rescue/</code> (flagship)</td>
+              <td><code>19</code> cases (<code>12</code> preserve, <code>7</code> v3, <code>0</code> unexplained)</td>
+              <td><code>max_file 2326→701</code> (-69.9%), <code>max_fn 230→122</code> (-47.0%), <code>branches 87→44</code> (-49.4%); total LOC <code>+57.7%</code>; startup <code>R=0.923</code>*</td>
+              <td class="ok">STANDARD_PASS (signed)</td>
+            </tr>
+            <tr>
+              <td><code>case-studies/naive-vs-dre-ablation/</code></td>
+              <td><code>262</code> grid + <code>450</code> seeded (<code>20</code> rules)</td>
+              <td>Happy-path <code>12/12</code> all; naive ships <code>20/20</code> regressions (<code>212/262</code> grid, <code>345/450</code> seeded), DRE <code>0/20</code> (<code>224</code> vs <code>168</code> LOC)</td>
+              <td class="ok">20/20 CAUGHT</td>
+            </tr>
+            <tr>
+              <td><code>demo/run_demo.py</code></td>
+              <td><code>605/605</code> outputs + exact errors</td>
+              <td><code>p50 1.51→0.13ms</code>*, <code>LOC 120→87</code> (-27.5%), drill <code>2 files/7L → 1 file/1L</code></td>
+              <td class="ok">STRICTLY_BETTER (signed)</td>
+            </tr>
+            <tr>
+              <td><code>case-studies/booking-ledger-rescue/</code></td>
+              <td><code>201</code> cases (<code>110</code> match, <code>91</code> fixes, <code>0</code> unexplained)</td>
+              <td><code>6/6</code> bugs fixed, drill <code>2 files/11L → 1 file/3L</code>; LOC <code>+145.7%</code>, <code>p50 R=3.107</code> (CI95 [3.067, 3.179])</td>
+              <td class="bad">NOT_YET (refused to sign)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="sub" style="margin-top:12px;font-size:0.86rem;">*Latest 5-sample startup run CI95 <code>[0.886, 0.980]</code> (latest run classified <code>inconclusive</code>). Demo speedup removes accidental JSON deep-clones and nested SKU scanning — not a typical promise. Static snapshot: <a href="assets/demo-terminal.svg">demo-terminal.svg</a>.</p>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="wrap">
+        <h2>Checked by running it, not by trusting a summary</h2>
+        <img src="assets/dre-workflow.svg" alt="DRE 6-gate lifecycle diagram" style="width:100%;border-radius:12px;border:1px solid var(--border);background:#f8fafc;">
+        <div class="grid-2" style="margin-top:20px;">
+          <div class="card">
+            <h3>Safety &amp; Anti-Gaming</h3>
+            <p>Argv-only execution (<code>shell=False</code> default). <code>audit-commands --strict</code> flags <code>python3 -c</code>, <code>node -e</code>, network fetches, and file-write one-liners. Static Python AST + JS/TS ESM/CJS/dynamic <code>import()</code> firewall (plus tested Go/Rust/Java <code>re:</code> recipes; not a runtime sandbox).</p>
+          </div>
+          <div class="card">
+            <h3>Fresh-Context Verification</h3>
+            <p><code>pack-verifier</code> strips <code>.git</code> while preserving <code>blast-radius</code> via a SHA256 snapshot. <code>verify</code> enforces tier-aware verdicts (<code>lite_pass</code> / <code>standard_pass</code> / <code>strictly_better</code>), rejects <code>starter_smoke</code> negative controls, enforces role separation, and binds every check in <code>--rerun-log</code> to its own <code>exit=0</code> command block.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="community">
+      <div class="wrap">
+        <h2>Docs, limits, and what is not built yet</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Repository Docs</h3>
+            <p>Start with the <a href="tutorial.md">tutorial</a>, then <a href="concepts.md">concepts</a>, the <a href="skills.md">skills guide</a>, the <a href="cli.md">CLI reference</a>, <a href="evidence.md">evidence</a>, and the <a href="faq.md">FAQ</a>. Contributing, security, changelog, and roadmap live in the repo root.</p>
+          </div>
+          <div class="card">
+            <h3>Fast Verification</h3>
+            <p>Default suite uses fast benchmark settings and runs end-to-end demo + case studies (~100s on shared CPU) (<code>DRE_FULL_TESTS=1</code> runs full iteration counts). Zero third-party dependencies across Python, JS/TS templates, and installers.</p>
+          </div>
+          <div class="card">
+            <h3>Known Honest Limits</h3>
+            <p>Static firewall is not a runtime sandbox. Built-in comment-safe parsers cover Python &amp; JS/TS only (Go/Rust/Java currently use line-based <code>re:</code> recipes). No local CLI stops active human+agent collusion; multi-model LLM ablation remains on the roadmap.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Builds on Strangler Fig (Martin Fowler), Characterization Testing &amp; Seams (Michael Feathers), Differential Testing (William McKeeman), and the Mikado Method.
+      MIT License · Zero third-party dependencies · Self-contained GitHub Pages root (<code>/docs</code>, zero CDN, zero parent-path escapes).
+    </div>
+  </footer>
+</body>
+</html>

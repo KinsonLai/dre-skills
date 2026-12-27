@@ -1,0 +1,36 @@
+{
+  "total_cases": 19,
+  "matched_preserve": 12,
+  "approved_change_total": 7,
+  "approved_changes": {
+    "C1_runnable_quickstart_harness": {
+      "before": false,
+      "after": true
+    },
+    "C2_audit_inline_net_fs_oneliners": {
+      "before": false,
+      "after": true
+    },
+    "C3_jsts_import_firewall": {
+      "before": false,
+      "after": true
+    },
+    "C4_jsts_hotspots_and_stack": {
+      "before": false,
+      "after": true
+    },
+    "C5_tier_aware_lite_proof": {
+      "before": false,
+      "after": true
+    },
+    "C6_rerun_log_content_verification": {
+      "before": true,
+      "after": true
+    },
+    "C7_doctor_and_next_guidance": {
+      "before": false,
+      "after": true
+    }
+  },
+  "unexplained_diffs": []
+}

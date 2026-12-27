@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="20" role="img" aria-label="CLI: self-rescued">
+  <rect width="38" height="20" rx="3" fill="#1e293b"/>
+  <rect x="35" width="97" height="20" rx="3" fill="#7c3aed"/>
+  <rect x="35" width="4" height="20" fill="#7c3aed"/>
+  <g fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">
+    <text x="19" y="14">CLI</text>
+    <text x="84" y="14" font-weight="600">self-rescued</text>
+  </g>
+</svg>

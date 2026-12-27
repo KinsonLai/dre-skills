@@ -1,0 +1,11 @@
+{
+  "name": "dre-skills",
+  "version": "3.0.0",
+  "description": "Destruct and Reconstruct Engineering (DRE) skills for rescuing messy, vibe-coded Python and JS/TS repos with runnable quickstart harnesses, locked oracles, subprocess negative controls, AST + JS/TS import firewalls, tier-aware proofs, and content-verified independent sign-off.",
+  "license": "MIT",
+  "skills": [
+    "./skills/dre",
+    "./skills/dre-harvest",
+    "./skills/dre-verify"
+  ]
+}

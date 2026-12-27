@@ -1,0 +1,72 @@
+{
+  "scan_summary": "files=4  non_empty_lines=133  markers=9  git_commits=0  lang=python",
+  "differential_summary": "RUN differential: PASS (exit=0, shell=False, 0.111s) -> .dre/evidence/differential-20261227T090008Z.log",
+  "differential_cases": 605,
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39"
+  },
+  "samples": 9,
+  "verdict": "strictly_better",
+  "bundle_sha256": "50f0e91a4082dcfca36819906be1786231c5a5c729ca1063284a3c789b38dea6",
+  "negative_control": {
+    "mutation_detected": true,
+    "baseline_exit_code": 0,
+    "mutated_exit_code": 1,
+    "oracle_command": [
+      "/usr/bin/python3",
+      "oracle.py",
+      "--impl",
+      "new"
+    ],
+    "failing_cases": [
+      "vip_free_shipping",
+      "vip_bulk_order"
+    ],
+    "summary": "removed VIP free-shipping clause in temp copy of core/pricing.py; oracle.py exited 1",
+    "log": ".dre/evidence/negative_control-20261227T090009Z.log",
+    "log_sha256": "a833a1070c458b6e624e17d786c4fdc50e1444c6bce1ceff837c0001dd8fa521"
+  },
+  "speed": {
+    "p50_ms": {
+      "median_old": 1.505799,
+      "median_new": 0.13347,
+      "ratio_better_below_1": 0.08863732808960559,
+      "ci95_low": 0.08696538799982689,
+      "ci95_high": 0.08984829866978261,
+      "classification": "faster"
+    },
+    "p95_ms": {
+      "median_old": 1.5719118,
+      "median_new": 0.18688580000000002,
+      "ratio_better_below_1": 0.11889076728096322,
+      "ci95_low": 0.11390227099012636,
+      "ci95_high": 0.1241543420888472,
+      "classification": "faster"
+    }
+  },
+  "structure": {
+    "core_loc": {
+      "old": 120.0,
+      "new": 87.0,
+      "ratio_better_below_1": 0.725,
+      "classification": "improved"
+    },
+    "core_complexity": {
+      "old": 44.0,
+      "new": 31.0,
+      "ratio_better_below_1": 0.7045454545454546,
+      "classification": "improved"
+    }
+  },
+  "extension": {
+    "id": "X-001",
+    "feature": "Add STUDENT15 coupon (15% off, regular only)",
+    "old_files": 2,
+    "old_lines": 7,
+    "burden_old": 16.07,
+    "new_files": 1,
+    "new_lines": 1,
+    "burden_new": 8.01
+  }
+}

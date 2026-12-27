@@ -1,0 +1,22 @@
+name: Feature or profile request
+description: Propose a stack adapter, firewall rule, case study, or workflow improvement.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What real rescue problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Confirm whether it keeps zero third-party dependencies and stays portable across SKILL.md agents.
+    validations:
+      required: true
+  - type: textarea
+    id: honesty
+    attributes:
+      label: Known limits or trade-offs
+      description: Any static-analysis gaps, runtime costs, or unverified cases.

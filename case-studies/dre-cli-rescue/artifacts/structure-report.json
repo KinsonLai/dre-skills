@@ -1,0 +1,60 @@
+{
+  "proof_metrics": {
+    "passed": true,
+    "enabled": true,
+    "metrics": {
+      "max_file_lines": {
+        "direction": "lower",
+        "primary": true,
+        "old": 2326.0,
+        "new": 701.0,
+        "ratio_better_below_1": 0.30137575236457437,
+        "classification": "improved"
+      },
+      "max_function_lines": {
+        "direction": "lower",
+        "primary": true,
+        "old": 230.0,
+        "new": 122.0,
+        "ratio_better_below_1": 0.5304347826086957,
+        "classification": "improved"
+      },
+      "max_nesting": {
+        "direction": "lower",
+        "primary": true,
+        "old": 12.0,
+        "new": 6.0,
+        "ratio_better_below_1": 0.5,
+        "classification": "improved"
+      },
+      "max_function_branches": {
+        "direction": "lower",
+        "primary": true,
+        "old": 87.0,
+        "new": 44.0,
+        "ratio_better_below_1": 0.5057471264367817,
+        "classification": "improved"
+      }
+    }
+  },
+  "raw_before": {
+    "file_count": 1,
+    "max_file_lines": 2326,
+    "max_function_lines": 230,
+    "max_nesting": 12,
+    "max_function_branches": 87,
+    "core_loc": 2109,
+    "core_complexity": 563,
+    "total_non_empty_with_templates": 2115
+  },
+  "raw_after": {
+    "file_count": 14,
+    "max_file_lines": 701,
+    "max_function_lines": 122,
+    "max_nesting": 6,
+    "max_function_branches": 44,
+    "core_loc": 3326,
+    "core_complexity": 997,
+    "total_non_empty_with_templates": 4194
+  }
+}

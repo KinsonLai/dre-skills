@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "enabled": true,
+  "drills": [
+    {
+      "id": "X-001",
+      "feature": "Charge 500c fee when cancelling within 2 days of slot",
+      "old": {
+        "files_touched": 2,
+        "modules_touched": 2,
+        "core_files_touched": 2,
+        "public_changes": 0,
+        "loc_changed": 11
+      },
+      "new": {
+        "files_touched": 1,
+        "modules_touched": 1,
+        "core_files_touched": 1,
+        "public_changes": 0,
+        "loc_changed": 3
+      },
+      "burden_old": 16.11,
+      "burden_new": 8.03,
+      "evidence": ".dre/evidence/extension-late-cancel-fee.md",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "findings_reproduced": 6,
+  "findings": [
+    {
+      "id": "B1",
+      "legacy": "error:slot unavailable",
+      "core": "idempotent_return_same_id",
+      "fixed": true
+    },
+    {
+      "id": "B2",
+      "legacy": "credits_after_cancel=40000",
+      "core": "credits_after_cancel=50000",
+      "fixed": true
+    },
+    {
+      "id": "B3",
+      "legacy": "fee=0,discount=0",
+      "core": "fee=300,discount=1000",
+      "fixed": true
+    },
+    {
+      "id": "B4",
+      "legacy": "status=confirmed",
+      "core": "error:invalid transition: cancelled -> confirmed",
+      "fixed": true
+    },
+    {
+      "id": "B5",
+      "legacy": "created=BK-0001",
+      "core": "error:slot outside booking window",
+      "fixed": true
+    },
+    {
+      "id": "B6",
+      "legacy": "total=50,page6_items=0",
+      "core": "total=60,page6_items=10",
+      "fixed": true
+    }
+  ]
+}

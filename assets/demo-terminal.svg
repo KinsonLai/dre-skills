@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="900" height="450" role="img" aria-label="Measured terminal output of python3 demo/run_demo.py">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#162032"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="900" height="450" rx="12" fill="url(#bg)" stroke="#334155" stroke-width="1"/>
+  <rect x="0" y="0" width="900" height="38" rx="12" fill="url(#bar)"/>
+  <rect x="0" y="24" width="900" height="14" fill="url(#bar)"/>
+  <line x1="0" y1="38" x2="900" y2="38" stroke="#334155" stroke-width="1"/>
+  <circle cx="22" cy="19" r="6" fill="#ef4444"/>
+  <circle cx="42" cy="19" r="6" fill="#f59e0b"/>
+  <circle cx="62" cy="19" r="6" fill="#22c55e"/>
+  <text x="450" y="24" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">dre-skills v3.0 — measured demo run (Python 3.12.3, Linux, zero external deps)</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.4">
+    <text x="24" y="68" fill="#38bdf8">$ <tspan fill="#e2e8f0">python3 demo/run_demo.py --export-artifacts</tspan></text>
+    <text x="24" y="96" fill="#93c5fd" font-weight="bold">=== DRE Pricing Core Demo Summary ===</text>
+
+    <text x="24" y="122" fill="#94a3b8">Scan:            <tspan fill="#e2e8f0">files=4  non_empty_lines=133  markers=9  git_commits=0  lang=python</tspan></text>
+    <text x="24" y="144" fill="#94a3b8">Command audit:   <tspan fill="#4ade80">AUDIT-COMMANDS PASS</tspan><tspan fill="#cbd5e1">: all configured commands use clean argv lists</tspan></text>
+    <text x="24" y="166" fill="#94a3b8">Neg-ctrl gate:   <tspan fill="#fbbf24">free-text note rejected</tspan><tspan fill="#cbd5e1">; real oracle clean=0 mutated=1 (vip_free_shipping, vip_bulk_order)</tspan></text>
+    <text x="24" y="188" fill="#94a3b8">Differential:    <tspan fill="#4ade80">PASS</tspan><tspan fill="#cbd5e1"> (exit=0, shell=False, 605/605 outputs + ValueErrors matched)</tspan></text>
+    <text x="24" y="210" fill="#94a3b8">Firewall:        <tspan fill="#4ade80">Py AST + importlib alias caught</tspan><tspan fill="#cbd5e1"> (exit 1); clean core PASS</tspan></text>
+    <text x="24" y="232" fill="#94a3b8">Speed p50_ms:    <tspan fill="#e2e8f0">1.5058 -&gt; 0.1335</tspan><tspan fill="#4ade80">  (R=0.089, CI95=[0.087, 0.090], faster)*</tspan></text>
+    <text x="24" y="254" fill="#94a3b8">Speed p95_ms:    <tspan fill="#e2e8f0">1.5719 -&gt; 0.1869</tspan><tspan fill="#4ade80">  (R=0.119, CI95=[0.114, 0.124], faster)*</tspan></text>
+    <text x="24" y="276" fill="#94a3b8">core_loc:        <tspan fill="#e2e8f0">120 -&gt; 87</tspan><tspan fill="#4ade80">  (-27.5%)</tspan><tspan fill="#64748b">   |  core_complexity: </tspan><tspan fill="#e2e8f0">44 -&gt; 31</tspan><tspan fill="#4ade80"> (-29.5%)</tspan></text>
+    <text x="24" y="298" fill="#94a3b8">Extension X-001: <tspan fill="#e2e8f0">old 2 files / 7 lines (16.07)</tspan><tspan fill="#64748b"> -&gt; </tspan><tspan fill="#4ade80">new 1 file / 1 line (8.01)</tspan></text>
+    <text x="24" y="320" fill="#94a3b8">Proof verdict:   <tspan fill="#4ade80" font-weight="bold">strictly_better</tspan><tspan fill="#64748b">  bundle_sha256=50f0e91a4082dcfc...</tspan></text>
+    <text x="24" y="342" fill="#94a3b8">Self-sign block: <tspan fill="#4ade80">builder rejected, operator rejected</tspan></text>
+    <text x="24" y="364" fill="#94a3b8">Clean verify:    <tspan fill="#4ade80">SIGNED by demo-verifier</tspan><tspan fill="#cbd5e1">, per-check exit=0 rerun log, PASS</tspan></text>
+    <text x="24" y="386" fill="#94a3b8">Tamper test:     <tspan fill="#f87171">1-byte edit to differential log -&gt; check-proof FAIL (caught)</tspan></text>
+
+    <line x1="24" y1="406" x2="876" y2="406" stroke="#1e293b" stroke-width="1"/>
+    <text x="24" y="428" fill="#64748b" font-size="11.3">*Generated from demo/artifacts/demo-summary.json (toy demo; see dre-cli-rescue &amp; booking-ledger-rescue).</text>
+  </g>
+</svg>

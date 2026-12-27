@@ -1,0 +1,30 @@
+{
+  "passed": false,
+  "enabled": true,
+  "metrics": {
+    "core_loc": {
+      "direction": "lower",
+      "primary": true,
+      "old": 127.0,
+      "new": 312.0,
+      "ratio_better_below_1": 2.456692913385827,
+      "classification": "worse"
+    },
+    "core_complexity": {
+      "direction": "lower",
+      "primary": false,
+      "old": 42.0,
+      "new": 67.0,
+      "ratio_better_below_1": 1.5952380952380953,
+      "classification": "worse"
+    },
+    "max_function_lines": {
+      "direction": "lower",
+      "primary": true,
+      "old": 41.0,
+      "new": 44.0,
+      "ratio_better_below_1": 1.0731707317073171,
+      "classification": "worse"
+    }
+  }
+}
