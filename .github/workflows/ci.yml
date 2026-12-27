@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-version: "3.10"
+          - os: ubuntu-latest
+            python-version: "3.12"
+          - os: macos-latest
+            python-version: "3.12"
+          - os: windows-latest
+            python-version: "3.12"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate skills and Claude plugin manifests
+        run: python scripts/validate_skills.py
+
+      - name: Verify docs and SVGs match committed JSON artifacts
+        run: python scripts/sync_metrics.py --check
+
+      - name: Run unit tests (fast default suite; includes JS/TS, docs HTTP serve, ablation & self-rescue)
+        run: python -m unittest discover -s tests -v
+
+      - name: Run flagship dre.py self-rescue case study (full mode)
+        run: python case-studies/dre-cli-rescue/run_case_study.py
+
+      - name: Run naive-vs-DRE ablation
+        run: python case-studies/naive-vs-dre-ablation/run_ablation.py
+
+      - name: Run pricing-core demo (full mode)
+        run: python demo/run_demo.py
+
+      - name: Run booking-ledger case study (honest NOT_YET check, full mode)
+        run: python case-studies/booking-ledger-rescue/run_case_study.py
+
+      - name: Smoke-test POSIX installer in temp HOME
+        if: runner.os != 'Windows'
+        run: |
+          TMP_HOME="$(mktemp -d)"
+          HOME="${TMP_HOME}" ./install.sh --copy
+          test -f "${TMP_HOME}/.claude/skills/dre/SKILL.md"
+          test -f "${TMP_HOME}/.codex/skills/dre/SKILL.md"
+          test -f "${TMP_HOME}/.agents/skills/dre/SKILL.md"
+          HOME="${TMP_HOME}" ./install.sh --uninstall --force
+          rm -rf "${TMP_HOME}"
+
+      - name: Smoke-test PowerShell installer in temp dir
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $tmpHome = Join-Path $env:RUNNER_TEMP "dre-home"
+          New-Item -ItemType Directory -Path $tmpHome -Force | Out-Null
+          $oldProfile = $env:USERPROFILE
+          $env:USERPROFILE = $tmpHome
+          try {
+            .\install.ps1
+            if (-not (Test-Path "$tmpHome\.claude\skills\dre\SKILL.md")) { throw "missing claude skill" }
+            if (-not (Test-Path "$tmpHome\.codex\skills\dre\SKILL.md")) { throw "missing codex skill" }
+            if (-not (Test-Path "$tmpHome\.agents\skills\dre\SKILL.md")) { throw "missing agents skill" }
+            .\install.ps1 -Uninstall -Force
+          } finally {
+            $env:USERPROFILE = $oldProfile
+            Remove-Item -Path $tmpHome -Recurse -Force -ErrorAction SilentlyContinue
+          }
