@@ -169,7 +169,18 @@ export async function runOracle(target, { skipSyntaxCheck = false } = {}) {
   };
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Compare realpaths: Node resolves the main module through symlinks
+// (e.g. macOS /var -> /private/var temp dirs), so a plain path.resolve
+// of argv[1] would never match and main would silently not run.
+const _isMain = (() => {
+  if (!process.argv[1]) return false;
+  try {
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+  }
+})();
+if (_isMain) {
   const argv = process.argv.slice(2);
   let impl = "old", explicit = null;
   for (let i = 0; i < argv.length; i++) {

@@ -56,7 +56,7 @@ CI and stars badges are live in `README.md`. Add the release badge once the firs
   > - **Hardened `audit-commands --strict`** (flags `python3 -c`, `node -e`, network/file-write one-liners, `shell: true`) and **per-check `exit=0` rerun-log block binding**
   >
   > To avoid hand-waving, it ships **four** runnable suites (all numbers synced from committed artifacts via `scripts/sync_metrics.py --check`):
-  > 1. **Self-rescue of our own 2,326-line `dre.py` monolith** (committed `before/` snapshot, 19-case diff, `max_file 2326→701`, `max_fn 230→122`, `branches 87→44`, honest `+57.7%` total LOC, local 5-sample startup `R=0.923` -> `STANDARD_PASS`).
+  > 1. **Self-rescue of our own 2,326-line `dre.py` monolith** (committed `before/` snapshot, 19-case diff, `max_file 2326→701`, `max_fn 230→122`, `branches 87→44`, honest `+58.5%` total LOC, local 5-sample startup `R=0.928` -> `STANDARD_PASS`).
   > 2. **3-domain × 3-seed deterministic ablation** (`billing`, `shipping`, `inventory`; `12/12` happy-path pass on both; naive ships `20/20` regressions across `212/262` grid and `345/450` seeded cases; DRE ships `0/20`).
   > 3. **Pricing mechanism demo** (`strictly_better`, explicitly caveated as removing accidental JSON deep-cloning).
   > 4. **6-file booking case study** (6/6 bugs fixed, 0 unexplained diffs, yet LOC `+145.7%` and latency `3.107x` slower -> honest **`NOT_YET`**, `verify` refuses to sign).
@@ -69,12 +69,12 @@ CI and stars badges are live in `README.md`. Add the release badge once the firs
    `max_fn 230→122` (`-47.0%`)
    `max_branches 87→44` (`-49.4%`)
    `12/12` contracts preserved, `0` unexplained diffs.
-2. Honest trade-offs (we refuse to hide them): total LOC grew `+57.7%` (JS/TS + runnable starter + `doctor`/`next` + hardening). We also ship a 6-bug booking rescue that honestly exits `NOT_YET` (`LOC +145.7%`, `3.107x` slower) so `verify` refuses to sign it.
+2. Honest trade-offs (we refuse to hide them): total LOC grew `+58.5%` (JS/TS + runnable starter + `doctor`/`next` + hardening). We also ship a 6-bug booking rescue that honestly exits `NOT_YET` (`LOC +145.7%`, `3.107x` slower) so `verify` refuses to sign it.
 3. Why happy-path tests lie: across 3 deterministic domains × 3 seeds (`billing`, `shipping`, `inventory`), naive clean rewrites pass `12/12` happy-path tests yet ship `20/20` hidden-rule regressions (`212/262` grid, `345/450` seeded). DRE ships `0/20`.
 4. Anti-gaming isn't honor-system: `shell=False` by default, `audit-commands --strict`, Python AST + JS/TS import firewall, no `.git` in verifier packets, semantic negative controls, and per-check `exit=0` rerun-log block binding. MIT, zero deps.
 
 ### Reddit Draft (`r/ExperiencedDevs` / `r/ClaudeAI`)
-> Built `dre-skills` (MIT, zero deps, Python 3.10+ stdlib, Claude Code + Codex + generic `SKILL.md`) for replacing messy/vibe-coded modules without big-bang regressions or fake agent proofs. It ships **four** runnable suites synced to committed artifacts: a committed self-rescue of its own 2,326-line `dre.py` monolith (`max_file 2326→701`, honest `+57.7%` total LOC, signed `STANDARD_PASS`), a 3-domain × 3-seed deterministic ablation (`20/20` naive hidden-rule regressions caught), a pricing mechanism demo, and a booking case study that deliberately ships as an honest `NOT_YET` (`LOC +145.7%`, `3.107x` slower -> verifier refuses to sign). Curious where people hit the sharpest edges trying it on real repos.
+> Built `dre-skills` (MIT, zero deps, Python 3.10+ stdlib, Claude Code + Codex + generic `SKILL.md`) for replacing messy/vibe-coded modules without big-bang regressions or fake agent proofs. It ships **four** runnable suites synced to committed artifacts: a committed self-rescue of its own 2,326-line `dre.py` monolith (`max_file 2326→701`, honest `+58.5%` total LOC, signed `STANDARD_PASS`), a 3-domain × 3-seed deterministic ablation (`20/20` naive hidden-rule regressions caught), a pricing mechanism demo, and a booking case study that deliberately ships as an honest `NOT_YET` (`LOC +145.7%`, `3.107x` slower -> verifier refuses to sign). Curious where people hit the sharpest edges trying it on real repos.
 
 ### GitHub Release Note Draft (`v3.0.0`)
 - Flagship self-rescue case study (`case-studies/dre-cli-rescue/`): rescued 2,326-line `dre.py` into modular `dre_cli/` package with committed `before/` snapshot and signed `STANDARD_PASS` proof.

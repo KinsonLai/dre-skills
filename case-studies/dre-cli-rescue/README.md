@@ -28,17 +28,17 @@ python3 case-studies/dre-cli-rescue/run_case_study.py --workdir /tmp/dre-cli-out
 | `max_function_lines` *(primary)* | `230` | `122` | **`-47.0%`** (`improved`) |
 | `max_nesting` *(primary)* | `12` | `6` | **`-50.0%`** (`improved`) |
 | `max_function_branches` *(primary)* | `87` | `44` | **`-49.4%`** (`improved`) |
-| `core_loc` *(total Py, disclosed)* | `2,109` | `3,326` | **`+57.7%`** (more features: JS/TS, starter, doctor/next, hardening) |
-| `total_non_empty_with_templates` | `2,115` | `4,194` | Includes 10 runnable starter templates (`.py`/`.mjs`) |
-| `core_complexity` *(total branches)* | `563` | `997` | **`+77.1%`** (total grew with new v3 capabilities) |
-| Startup `p50_ms` *(5 samples, local run)* | `169.14 ms` | `156.06 ms` | **`R=0.923`**, CI95 `[0.886, 0.980]` (`inconclusive`)* |
+| `core_loc` *(total Py, disclosed)* | `2,109` | `3,342` | **`+58.5%`** (more features: JS/TS, starter, doctor/next, hardening) |
+| `total_non_empty_with_templates` | `2,115` | `4,231` | Includes 10 runnable starter templates (`.py`/`.mjs`) |
+| `core_complexity` *(total branches)* | `563` | `1003` | **`+78.2%`** (total grew with new v3 capabilities) |
+| Startup `p50_ms` *(5 samples, local run)* | `164.44 ms` | `152.56 ms` | **`R=0.928`**, CI95 `[0.845, 0.964]` (`inconclusive`)* |
 | Extension `X-001` (`lua -e` rule) | `1 file / 3 lines` (`8.03`, in `2,326L` file) | `1 file / 2 lines` (`8.02`, in `262L` file) | Live diff; honest tiny delta, `-88.7%` file scope |
 | Standard `dre.py proof` | — | **`STANDARD_PASS`** (`exit 0`) | **`SIGNED`** by `cli-verifier`, `check-proof PASS` |
 
 ## Why `standard_pass` (and Honest Caveats)
 
 - **Firewall scope note:** The firewall scans `dre.py` and every module in `dre_cli/*.py` (`0` hits against `before/`). The two starter-template oracle loaders (`starter_templates/py/oracle.py` and `starter_templates/js/oracle.mjs`) legitimately call `spec_from_file_location` / dynamic `import()` to execute the user's configured target module during `quickstart` — they are *not* part of `dre_cli` runtime, and we disclose them explicitly rather than hiding them.
-- **Total LOC & startup latency are NOT claimed as headline wins:** Modularizing plus shipping first-class JS/TS analysis, runnable starter harnesses (incl. multi-file Python relative imports, recursive JS/TS negative control, TS/TSX detection), tier-aware proofs, per-check `exit=0` rerun-log block validation, semantic negative-control enforcement, `doctor`/`next`, and teaching errors *increased* total LOC (`+57.7%`) and total branch count (`+77.1%`). While the latest 5-sample local run in [artifacts/bench-report.json](artifacts/bench-report.json) classified startup latency as `inconclusive` (`R=0.923`, CI95 `[0.886, 0.980]`). What *consistently* improved is every per-file and per-function auditability bound (`-25.0%` to `-69.9%`) while preserving `12/12` existing contracts with `0` unexplained diffs.
+- **Total LOC & startup latency are NOT claimed as headline wins:** Modularizing plus shipping first-class JS/TS analysis, runnable starter harnesses (incl. multi-file Python relative imports, recursive JS/TS negative control, TS/TSX detection), tier-aware proofs, per-check `exit=0` rerun-log block validation, semantic negative-control enforcement, `doctor`/`next`, and teaching errors *increased* total LOC (`+58.5%`) and total branch count (`+78.2%`). While the latest 5-sample local run in [artifacts/bench-report.json](artifacts/bench-report.json) classified startup latency as `inconclusive` (`R=0.928`, CI95 `[0.845, 0.964]`). What *consistently* improved is every per-file and per-function auditability bound (`-25.0%` to `-69.9%`) while preserving `12/12` existing contracts with `0` unexplained diffs.
 - **Want to see DRE refuse to sign?** Run [../booking-ledger-rescue/](../booking-ledger-rescue/) (`NOT_YET`, `exit 1`).
 
 ## Committed Artifacts (`artifacts/`)

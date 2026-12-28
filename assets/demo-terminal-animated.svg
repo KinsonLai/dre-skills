@@ -67,7 +67,7 @@
     <text class="ln l5" x="24" y="170" fill="#a78bfa" font-weight="bold">=== Flagship Self-Rescue: dre.py (2,326L monolith -&gt; modular dre_cli/) ===</text>
     <text class="ln l6" x="24" y="192" fill="#94a3b8">  Differential:   <tspan fill="#4ade80">19 cases</tspan><tspan fill="#cbd5e1"> | 12 preserve | 7 approved v3 | </tspan><tspan fill="#4ade80">0 unexplained</tspan></text>
     <text class="ln l7" x="24" y="214" fill="#94a3b8">  Auditability:   <tspan fill="#4ade80">max_file 2326-&gt;701 (-69.9%)</tspan><tspan fill="#64748b"> · </tspan><tspan fill="#4ade80">max_fn 230-&gt;122 (-47.0%)</tspan><tspan fill="#64748b"> · </tspan><tspan fill="#4ade80">branches 87-&gt;44</tspan></text>
-    <text class="ln l8" x="24" y="236" fill="#94a3b8">  Honest delta:   <tspan fill="#fbbf24">core_loc 2109-&gt;3326 (+57.7%)</tspan><tspan fill="#64748b"> · startup p50 169.1-&gt;156.1ms (</tspan><tspan fill="#cbd5e1">R=0.923</tspan><tspan fill="#64748b">)</tspan></text>
+    <text class="ln l8" x="24" y="236" fill="#94a3b8">  Honest delta:   <tspan fill="#fbbf24">core_loc 2109-&gt;3342 (+58.5%)</tspan><tspan fill="#64748b"> · startup p50 164.4-&gt;152.6ms (</tspan><tspan fill="#cbd5e1">R=0.928</tspan><tspan fill="#64748b">)</tspan></text>
     <text class="ln l9" x="24" y="258" fill="#94a3b8">  Standard proof: <tspan fill="#4ade80" font-weight="bold">STANDARD_PASS</tspan><tspan fill="#cbd5e1"> · neg-ctrl clean=0/mutated=1 · </tspan><tspan fill="#4ade80">SIGNED by cli-verifier</tspan></text>
 
     <text class="ln l10" x="24" y="294" fill="#38bdf8">$ <tspan fill="#f1f5f9">python3 demo/run_demo.py</tspan></text>

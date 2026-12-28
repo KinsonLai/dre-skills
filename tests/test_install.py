@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -18,7 +19,23 @@ class InstallTests(unittest.TestCase):
     def _run(self, args: list[str], home: Path) -> subprocess.CompletedProcess[str]:
         env = dict(os.environ)
         env["HOME"] = str(home)
-        return subprocess.run(["bash", str(INSTALL), *args], env=env, text=True, capture_output=True, timeout=30)
+        if sys.platform != "win32":
+            return subprocess.run(["bash", str(INSTALL), *args], env=env, text=True, capture_output=True, timeout=30)
+        env["USERPROFILE"] = str(home)
+        flag_map = {"--uninstall": "-Uninstall", "--dry-run": "-DryRun", "--force": "-Force",
+                    "--no-deps": "-NoDeps", "--project": "-Project", "--dir": "-Dir",
+                    "--skill": "-Skill", "--target": "-Target"}
+        ps_args: list[str] = []
+        copy_mode = "--copy" in args
+        for a in args:
+            if a == "--copy":
+                continue  # ps1 copies by default; symlink is the opt-in
+            ps_args.append(flag_map.get(a, a))
+        if not copy_mode and "--uninstall" not in args:
+            ps_args.append("-Symlink")  # match install.sh default mode
+        return subprocess.run(
+            ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(INSTALL_PS1), *ps_args],
+            env=env, text=True, capture_output=True, timeout=60)
 
     def test_default_install_all_targets_and_uninstall(self):
         with tempfile.TemporaryDirectory() as td:
@@ -29,14 +46,17 @@ class InstallTests(unittest.TestCase):
             for rel in (".claude/skills", ".codex/skills", ".agents/skills"):
                 for name in EXPECTED:
                     dest = home / rel / name
-                    self.assertTrue(dest.is_symlink(), f"missing symlink {dest}")
+                    if sys.platform != "win32":
+                        self.assertTrue(dest.is_symlink(), f"missing symlink {dest}")
+                    else:
+                        self.assertTrue(dest.exists(), f"missing install {dest}")
                     self.assertTrue((dest / "SKILL.md").is_file(), f"broken link {dest}")
 
             # Idempotent re-run succeeds
             self.assertEqual(self._run([], home).returncode, 0)
 
             # Uninstall removes cleanly
-            rm = self._run(["--uninstall"], home)
+            rm = self._run(["--uninstall", "--force"] if sys.platform == "win32" else ["--uninstall"], home)
             self.assertEqual(rm.returncode, 0, rm.stderr)
             for rel in (".claude/skills", ".codex/skills", ".agents/skills"):
                 for name in EXPECTED:

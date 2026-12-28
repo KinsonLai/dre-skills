@@ -93,6 +93,7 @@ def _git_init(repo: Path) -> None:
     subprocess.run(["git", "init"], cwd=str(repo), check=True, capture_output=True)
     subprocess.run(["git", "config", "user.email", "t@example.com"], cwd=str(repo), check=True)
     subprocess.run(["git", "config", "user.name", "Test"], cwd=str(repo), check=True)
+    subprocess.run(["git", "config", "core.autocrlf", "false"], cwd=str(repo), check=True)
     subprocess.run(["git", "add", "."], cwd=str(repo), check=True)
     subprocess.run(["git", "commit", "-m", "init"], cwd=str(repo), check=True, capture_output=True)
 

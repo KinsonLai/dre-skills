@@ -277,6 +277,12 @@ def _ast_firewall_errors(rel: str, text: str, forbidden_mods: list[str], old_pat
 
 
 def check_firewall(root: Path, cfg: dict[str, Any], allow_empty: bool = False) -> tuple[bool, list[str]]:
+    # Resolve root the same way expand_paths resolves files: on macOS the
+    # temp dir is a /var -> /private/var symlink and on Windows temp paths
+    # may use 8.3 short names, so an unresolved root makes every resolved
+    # core file look like it escapes the project. A real symlink inside the
+    # tree pointing outside still resolves outside the resolved root.
+    root = root.resolve()
     errors: list[str] = []
     core = cfg["core"]
     old_paths = core["old_paths"]
@@ -420,7 +426,20 @@ def _blast_radius_against_manifest(root: Path, manifest: dict[str, Any], allowed
         if p.name.endswith(".pyc") or rel in PACKET_EXCLUDED_FILES:
             continue
         cur_files[rel] = sha256_file(p) if p.is_file() and not p.is_symlink() else "symlink:" + str(p.readlink() if p.is_symlink() else "")
-    changed = sorted(k for k in set(base_files) | set(cur_files) if not k.startswith(f"{DRE_DIR}/") and base_files.get(k) != cur_files.get(k))
+    def _unchanged(k: str) -> bool:
+        if base_files.get(k) == cur_files.get(k):
+            return True
+        # Windows checkouts (core.autocrlf) materialize CRLF worktree files
+        # while the git blob in the snapshot is LF; a line-ending-only
+        # difference is not an edit (git itself reports it clean).
+        p = root / k
+        if k in base_files and p.is_file() and not p.is_symlink():
+            data = p.read_bytes()
+            if b"\r\n" in data:
+                return sha256_bytes(data.replace(b"\r\n", b"\n")) == base_files[k]
+        return False
+
+    changed = sorted(k for k in set(base_files) | set(cur_files) if not k.startswith(f"{DRE_DIR}/") and not _unchanged(k))
     violations = [rel for rel in changed if not any(rel == a or rel.startswith(a + "/") for a in allowed)]
     return (not violations), changed, violations, "snapshot"
 

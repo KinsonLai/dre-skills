@@ -246,6 +246,34 @@ class DreCliTests(unittest.TestCase):
                     ok_fw, errs_fw = check_firewall(work, cfg_fw)
                     self.assertFalse(ok_fw, f"AST firewall missed bypass:\n{snippet}\nerrs:{errs_fw}")
 
+    def test_firewall_symlinked_root_no_false_escape_but_real_escape_blocked(self):
+        # macOS temp dirs (/var -> /private/var) and Windows 8.3 temp paths
+        # reach check_firewall unresolved while files resolve; that must not
+        # false-positive, but a core symlink pointing outside still fails.
+        sys.path.insert(0, str(ROOT / "skills" / "dre" / "scripts"))
+        from dre_cli.firewall import check_firewall  # noqa: E402
+        with tempfile.TemporaryDirectory() as td:
+            work = Path(td) / "proj"
+            (work / "old").mkdir(parents=True)
+            (work / "new").mkdir()
+            (work / "old" / "a.go").write_text("// old\n", encoding="utf-8")
+            (work / "new" / "a.go").write_text("package core\n", encoding="utf-8")
+            cfg = {"core": {"old_paths": ["old"], "new_paths": ["new"],
+                            "forbidden_modules": [], "forbidden_patterns": ["legacy"]}}
+            link = Path(td) / "link-proj"
+            try:
+                link.symlink_to(work, target_is_directory=True)
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks unavailable")
+            ok, errs = check_firewall(link, cfg)
+            self.assertTrue(ok, f"symlinked root false-positived: {errs}")
+            outside = Path(td) / "outside.go"
+            outside.write_text("package evil\n", encoding="utf-8")
+            (work / "new" / "evil.go").symlink_to(outside)
+            ok2, errs2 = check_firewall(link, cfg)
+            self.assertFalse(ok2, "real symlink escape was not blocked")
+            self.assertTrue(errs2)
+
     def test_pack_verifier_preserves_blast_radius_without_git(self):
         with tempfile.TemporaryDirectory() as td:
             work = Path(td) / "repo"
@@ -253,6 +281,7 @@ class DreCliTests(unittest.TestCase):
             subprocess.run(["git", "init"], cwd=str(work), check=True, capture_output=True)
             subprocess.run(["git", "config", "user.email", "t@example.com"], cwd=str(work), check=True)
             subprocess.run(["git", "config", "user.name", "Test"], cwd=str(work), check=True)
+            subprocess.run(["git", "config", "core.autocrlf", "false"], cwd=str(work), check=True)
             (work / "slice").mkdir()
             (work / "other").mkdir()
             (work / "slice" / "a.py").write_text("x = 1\n", encoding="utf-8")

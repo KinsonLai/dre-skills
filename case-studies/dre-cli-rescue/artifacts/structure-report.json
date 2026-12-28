@@ -53,8 +53,8 @@
     "max_function_lines": 122,
     "max_nesting": 6,
     "max_function_branches": 44,
-    "core_loc": 3326,
-    "core_complexity": 997,
-    "total_non_empty_with_templates": 4194
+    "core_loc": 3342,
+    "core_complexity": 1003,
+    "total_non_empty_with_templates": 4231
   }
 }

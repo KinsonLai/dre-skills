@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from typing import Any
 
 from .card import cmd_card
@@ -133,5 +134,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Output contains — / → / …; on Windows the console encoding (cp1252)
+    # cannot encode → and print() would crash (e.g. `dre.py card`).
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[union-attr]
+        except (AttributeError, ValueError, OSError):
+            pass
     args = build_parser().parse_args(argv)
     return int(args.func(args))

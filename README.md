@@ -109,7 +109,7 @@ What DRE adds is mostly bookkeeping, enforced by the CLI: rules written down bef
 Four suites ship with the repo and run offline:
 
 - An ablation across billing, shipping, and inventory fixtures where naive rewrites broke `20 / 20` hidden rules (`212 / 262` grid cases, `345 / 450` seeded) and DRE broke `0 / 20`. These are fixed, deterministic fixtures. They are not a trial of live models, and we don't claim otherwise.
-- A rescue of this project's own CLI, which started as a single 2,326-line file. The biggest file went `2326→701` (`-69.9%`), the biggest function `230→122`, branches `87→44`. Total lines grew `+57.7%`. Some of that is new features, some is the cost of splitting; the artifacts don't separate the two. Startup timing came out inconclusive, so we don't claim it's faster.
+- A rescue of this project's own CLI, which started as a single 2,326-line file. The biggest file went `2326→701` (`-69.9%`), the biggest function `230→122`, branches `87→44`. Total lines grew `+58.5%`. Some of that is new features, some is the cost of splitting; the artifacts don't separate the two. Startup timing came out inconclusive, so we don't claim it's faster.
 - A pricing demo that reaches `strictly_better`, mostly by removing accidental JSON deep clones. Fun to watch, not a promise about your code.
 - The booking case study above, which ends in `NOT_YET`.
 

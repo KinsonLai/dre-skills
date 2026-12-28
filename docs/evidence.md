@@ -14,7 +14,7 @@ Read the caveats as part of the result. The ablation uses fixed fixtures, not li
 | Signal | Result |
 |---|---|
 | **Multi-fixture, multi-seed ablation** | Across **3 domains × 3 seeds (`101, 202, 303`)** (`12/12` happy-path pass on all variants), naive clean rewrites silently ship **`20 / 20` hidden-rule regressions (`212 / 262` grid, `345 / 450` seeded)**; DRE ships **`0 / 20`** (`0` grid, `0` seeded) — while using more total LOC (`224` vs `204` legacy / `168` naive).* |
-| **We rescued our own 2,326-line CLI** | Committed [before/dre.py](../case-studies/dre-cli-rescue/before/dre.py), `19`-case diff (`12` preserve + `7` v3, `0` unexplained), `max_file` `2326→701` (`-69.9%`), `max_fn` `230→122` (`-47.0%`), `branches` `87→44` (`-49.4%`) — *plus* `+57.7%` total LOC & `+77.1%` total branches. |
+| **We rescued our own 2,326-line CLI** | Committed [before/dre.py](../case-studies/dre-cli-rescue/before/dre.py), `19`-case diff (`12` preserve + `7` v3, `0` unexplained), `max_file` `2326→701` (`-69.9%`), `max_fn` `230→122` (`-47.0%`), `branches` `87→44` (`-49.4%`) — *plus* `+58.5%` total LOC & `+78.2%` total branches. |
 | **Refuses to sign bad results** | [booking-ledger-rescue](../case-studies/booking-ledger-rescue/README.md) fixes `6/6` bugs (`0` unexplained diffs) yet exits **`NOT_YET`** (`LOC` `+145.7%`, `p50` `R=3.107`, CI95 `[3.067, 3.179]`) — `dre.py verify` **refuses to sign**. |
 | **Zero deps, runnable starter** | One command (`dre.py quickstart`) scaffolds a runnable Python (relative-import aware) or JS/TS (recursive; `.ts` runner detection, `.tsx` guidance only) starter harness, while blocking proof on `"starter": true` or `starter_smoke` syntax-only negative controls. |
 
@@ -43,9 +43,9 @@ Exact run rescuing `before/dre.py` (SHA256 `ecb579911c6dcc77...`) into `dre.py` 
 | `max_function_lines` *(primary)* | `230` | `122` | `230→122` (**`-47.0%`**, `improved`) |
 | `max_nesting` *(primary)* | `12` | `6` | `12→6` (**`-50.0%`**, `improved`) |
 | `max_function_branches` *(primary)* | `87` | `44` | `87→44` (**`-49.4%`**, `improved`) |
-| `core_loc` *(disclosed)* | `2,109` | `3,326` (`4,194` w/ templates) | **`+57.7%`** (JS/TS, starter, doctor/next, hardening) |
-| `core_complexity` *(total branches)* | `563` | `954` | **`+77.1%`** (total grew w/ new features) |
-| Startup `p50_ms` *(5 samples, local run)* | `169.14 ms` | `156.06 ms` | **`R=0.923`**, CI95 `[0.886, 0.980]` (`inconclusive`)* |
+| `core_loc` *(disclosed)* | `2,109` | `3,342` (`4,231` w/ templates) | **`+58.5%`** (JS/TS, starter, doctor/next, hardening) |
+| `core_complexity` *(total branches)* | `563` | `954` | **`+78.2%`** (total grew w/ new features) |
+| Startup `p50_ms` *(5 samples, local run)* | `164.44 ms` | `152.56 ms` | **`R=0.928`**, CI95 `[0.845, 0.964]` (`inconclusive`)* |
 | Standard `dre.py proof` | — | **`STANDARD_PASS` (`exit 0`)** | **`SIGNED` by `cli-verifier`, `check-proof PASS`** |
 
 *\*Local Linux run recorded in [artifacts/bench-report.json](../case-studies/dre-cli-rescue/artifacts/bench-report.json). Startup latency across 5 samples is noisy and the latest run is `inconclusive` — not claimed as a headline guarantee.*
